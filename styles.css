@@ -1819,16 +1819,19 @@ a:hover .link-mark {
 .footer-bar {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.6rem;
-  align-items: stretch;
-  padding: 1.8rem 0 1.5rem;
-  min-height: 11rem;
+  gap: 1.75rem;
+  align-items: center;
+  justify-items: center;
+  padding: 2rem 0 1.7rem;
+  min-height: 0;
+  text-align: center;
 }
 
 .footer-left,
 .footer-legal {
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 0.3rem;
 }
 
@@ -1854,19 +1857,23 @@ a:hover .link-mark {
   padding: 0.15rem 0;
 }
 
-.footer-nav a:hover,
+.footer-nav a:hover {
+  color: var(--terre);
+}
+
 .footer-nav a[aria-current="page"] {
-  text-decoration: underline;
-  text-underline-offset: 0.14em;
+  color: var(--terre);
+  text-decoration: none;
 }
 
 .footer-right {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 1.2rem;
-  min-height: 100%;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  min-height: 0;
+  text-align: center;
 }
 
 .footer-legal {
@@ -1881,7 +1888,7 @@ a:hover .link-mark {
 .footer-credit {
   font-size: 0.8rem;
   color: var(--terre);
-  margin-top: auto;
+  margin-top: 0.35rem;
 }
 
 .footer-bar a {
@@ -1899,13 +1906,16 @@ a:hover .link-mark {
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     gap: 1.5rem 2rem;
     align-items: stretch;
+    justify-items: stretch;
     padding: 2.1rem 0 1.6rem;
     min-height: 13rem;
+    text-align: left;
   }
 
   .footer-left {
     justify-self: start;
     align-self: center;
+    align-items: flex-start;
   }
 
   .footer-nav {
@@ -1916,13 +1926,19 @@ a:hover .link-mark {
   .footer-right {
     justify-self: end;
     align-items: flex-end;
+    justify-content: space-between;
     text-align: right;
     align-self: stretch;
+    min-height: 100%;
   }
 
   .footer-legal {
     align-items: flex-end;
     text-align: right;
+  }
+
+  .footer-credit {
+    margin-top: auto;
   }
 }
 
