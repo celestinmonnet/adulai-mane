@@ -171,7 +171,7 @@
   var okBox = document.querySelector("[data-form-ok]");
   var errBox = document.querySelector("[data-form-error]");
   var submitBtn = document.querySelector("[data-form-submit]");
-  var CONTACT_EMAIL = "laye@bluewin.ch";
+  var WEB3FORMS_KEY = "41cde086-d22c-4823-b136-e607ebc79fd9";
   var TIMEOUT_MS = 12000;
 
   function setFormStatus(kind) {
@@ -190,21 +190,21 @@
       controller.abort();
     }, TIMEOUT_MS);
 
-    return fetch("https://formsubmit.co/ajax/" + CONTACT_EMAIL, {
+    return fetch("https://api.web3forms.com/submit", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
         Accept: "application/json",
       },
       body: JSON.stringify({
+        access_key: WEB3FORMS_KEY,
         name: fields.nom,
         email: fields.email,
         subject: "Contact Adulai Mané : " + fields.sujet,
-        message: fields.message,
+        from_name: "Site Adulai Mané",
         sujet: fields.sujet,
-        _subject: "Contact Adulai Mané : " + fields.sujet,
-        _template: "table",
-        _replyto: fields.email,
+        message: fields.message,
+        botcheck: "",
       }),
       signal: controller.signal,
     })
@@ -212,12 +212,7 @@
         return response.json().catch(function () {
           return {};
         }).then(function (payload) {
-          var success =
-            response.ok &&
-            (payload.success === true ||
-              payload.success === "true" ||
-              payload.message === "Form submitted successfully");
-          return { ok: success };
+          return { ok: response.ok && payload.success === true };
         });
       })
       .catch(function () {
