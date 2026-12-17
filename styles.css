@@ -1839,6 +1839,15 @@ a:hover .link-mark {
   justify-content: center;
 }
 
+.footer-fsm {
+  display: block;
+  width: 9.5rem;
+  max-width: 100%;
+  height: auto;
+  margin-top: 0.85rem;
+  border-radius: 3px;
+}
+
 .footer-nav {
   display: flex;
   flex-direction: column;
