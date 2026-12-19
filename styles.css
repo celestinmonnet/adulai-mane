@@ -611,6 +611,26 @@ h1 {
   animation: hero-rise 0.85s ease 0.34s forwards;
 }
 
+.hero-actions .button {
+  min-height: 56px;
+  padding: 0.9rem 1.8rem;
+  font-size: 1.12rem;
+}
+
+.hero-actions .text-link {
+  font-size: 1.12rem;
+}
+
+.hero-fsm {
+  display: block;
+  width: min(13rem, 62vw);
+  height: auto;
+  margin: 2.2rem auto 0;
+  border-radius: 4px;
+  opacity: 0;
+  animation: hero-rise 0.85s ease 0.46s forwards;
+}
+
 @media (max-width: 520px) {
   .hero-actions {
     flex-direction: column;
@@ -2241,7 +2261,8 @@ a:hover .link-mark {
   .hero-brand,
   .hero h1,
   .hero .lead,
-  .hero-actions {
+  .hero-actions,
+  .hero-fsm {
     opacity: 1;
     animation: none;
   }
