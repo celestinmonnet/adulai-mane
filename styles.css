@@ -1,4 +1,4 @@
-/* Adulai Mané
+/* A. Mané
    Deux couleurs du logo : vert #2B5B55 et terre cuite #B35D3A. */
 
 :root {
@@ -621,14 +621,24 @@ h1 {
   font-size: 1.12rem;
 }
 
-.hero-fsm {
-  display: block;
-  width: min(13rem, 62vw);
-  height: auto;
+.hero-badges {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.1rem, 4vw, 2rem);
   margin: 2.2rem auto 0;
-  border-radius: 4px;
   opacity: 0;
   animation: hero-rise 0.85s ease 0.46s forwards;
+}
+
+.hero-badges img {
+  display: block;
+  width: auto;
+  height: clamp(4.6rem, 20vw, 7rem);
+}
+
+.hero-fsm {
+  border-radius: 4px;
 }
 
 @media (max-width: 520px) {
@@ -1224,8 +1234,9 @@ h4 {
 }
 
 .pub-by {
-  margin: 0 auto 0.85rem;
-  font-size: 1.05rem;
+  margin: 0 auto 1rem;
+  font-size: 1.35rem;
+  font-weight: 500;
   color: var(--ocre-clair);
 }
 
@@ -1314,6 +1325,23 @@ h4 {
   max-width: 42rem;
   font-size: 1.1rem;
   line-height: 1.68;
+}
+
+.svc-comed {
+  display: inline-block;
+  margin: 0 auto 1.6rem;
+  padding: 0.3rem 0.95rem;
+  border: 1px solid color-mix(in srgb, var(--terre) 55%, transparent);
+  border-radius: 999px;
+  color: var(--terre);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+}
+
+.svc-comed strong {
+  font-weight: 600;
 }
 
 .svc-pair-label {
@@ -2262,7 +2290,7 @@ a:hover .link-mark {
   .hero h1,
   .hero .lead,
   .hero-actions,
-  .hero-fsm {
+  .hero-badges {
     opacity: 1;
     animation: none;
   }
